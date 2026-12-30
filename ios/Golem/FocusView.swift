@@ -27,7 +27,9 @@ struct FocusView: View {
                 Text("Optional by design. You can pause or stop whenever you need to.")
                     .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 Spacer()
-            }.padding().navigationTitle("Focus").onDisappear { pause() }
+            }.padding().navigationTitle("Focus")
+            .onChange(of: minutes) { _, newValue in if !isRunning { secondsLeft = newValue * 60 } }
+            .onDisappear { pause() }
         }
     }
 
