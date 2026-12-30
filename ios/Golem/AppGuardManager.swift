@@ -16,6 +16,10 @@ final class AppGuardManager: ObservableObject {
     private var timer: Timer?
     var selectedAppCount: Int { selection.applicationTokens.count }
 
+    init() {
+        isAuthorized = AuthorizationCenter.shared.authorizationStatus == .approved
+    }
+
     func requestAuthorization() async {
         do {
             try await AuthorizationCenter.shared.requestAuthorization(for: .individual)
