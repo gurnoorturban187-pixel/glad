@@ -16,10 +16,11 @@ struct WorkoutView: View {
                 Button("Log set") { appState.addReps(reps) }
                     .buttonStyle(.borderedProminent).tint(.mint).foregroundStyle(.black)
                 Text("Total logged: \(appState.totalReps)")
-                NavigationLink {
-                    PoseWorkoutView(exercise: .squat)
-                } label: {
-                    Label("Try live squat rep estimate", systemImage: "camera")
+                NavigationLink { PoseWorkoutView(exercise: .squat) } label: {
+                    Label("Live squat rep estimate", systemImage: "camera")
+                }.buttonStyle(.bordered)
+                NavigationLink { PoseWorkoutView(exercise: .pushUp) } label: {
+                    Label("Live push-up rep estimate", systemImage: "camera")
                 }.buttonStyle(.bordered)
                 Spacer()
             }.padding().navigationTitle("Movement")
