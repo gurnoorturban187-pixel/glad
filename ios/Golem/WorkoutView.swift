@@ -13,8 +13,10 @@ struct WorkoutView: View {
                 Text("Log a comfortable set, or skip today. No streak penalties.")
                     .foregroundStyle(.secondary).multilineTextAlignment(.center)
                 Stepper("Reps: \(reps)", value: $reps, in: 1...100)
-                Button("Log set") { appState.addReps(reps) }
-                    .buttonStyle(.borderedProminent).tint(.mint).foregroundStyle(.black)
+                Button("Log set") {
+                    appState.addReps(reps)
+                    appState.completeQuest("move5")
+                }.buttonStyle(.borderedProminent).tint(.mint).foregroundStyle(.black)
                 Text("Total logged: \(appState.totalReps)")
                 NavigationLink { PoseWorkoutView(exercise: .squat) } label: {
                     Label("Live squat rep estimate", systemImage: "camera")
