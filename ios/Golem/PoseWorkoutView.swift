@@ -1,5 +1,6 @@
 import SwiftUI
 import AVFoundation
+import UIKit
 
 struct PoseWorkoutView: View {
     @EnvironmentObject private var appState: AppState
