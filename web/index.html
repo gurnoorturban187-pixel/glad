@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10120f">
+  <title>GOLEM — Build your focus</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Golem home"><span class="brand-mark">G</span><span>GOLEM</span></a>
+      <span class="live-pill"><i></i> PERSONAL PROGRESS</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">YOUR DAILY RESET</p>
+      <h1>Small steps.<br><em>Real progress.</em></h1>
+      <p class="hero-copy">Train your focus, keep promises to yourself, and make today count.</p>
+    </section>
+
+    <section class="stats" aria-label="Your progress">
+      <article class="stat-card"><span class="stat-label">FOCUS MINUTES</span><strong id="focusTotal">0</strong><span class="stat-foot">total recorded</span></article>
+      <article class="stat-card"><span class="stat-label">MOVEMENT REPS</span><strong id="repTotal">0</strong><span class="stat-foot">demo counter</span></article>
+      <article class="stat-card"><span class="stat-label">QUESTS DONE</span><strong id="questTotal">0</strong><span class="stat-foot">completed</span></article>
+    </section>
+
+    <section class="panel focus-panel">
+      <div class="section-heading"><div><p class="eyebrow">TIME VAULT</p><h2>Focus session</h2></div><span class="tag">STAY PRESENT</span></div>
+      <div class="timer" id="timer">25:00</div>
+      <p class="muted" id="timerStatus" aria-live="polite">A little focused time goes a long way.</p>
+      <div class="timer-actions"><button class="button primary" id="startBtn">Start focus</button><button class="button secondary" id="resetBtn">Reset</button></div>
+      <div class="timer-presets"><button data-minutes="15">15 min</button><button class="selected" data-minutes="25">25 min</button><button data-minutes="45">45 min</button></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">DAILY CHECKLIST</p><h2>Your quests</h2></div><span class="tag" id="questProgress">0 / 3</span></div>
+      <div class="quest-list">
+        <label class="quest"><input type="checkbox" data-quest="0"><span><b>Read or learn something</b><small>Give curiosity a little time.</small></span><span class="checkmark">✓</span></label>
+        <label class="quest"><input type="checkbox" data-quest="1"><span><b>Take a movement break</b><small>Stretch or move comfortably.</small></span><span class="checkmark">✓</span></label>
+        <label class="quest"><input type="checkbox" data-quest="2"><span><b>Tidy one small space</b><small>Make your surroundings calmer.</small></span><span class="checkmark">✓</span></label>
+      </div>
+      <p class="note">Quests are optional. Your progress is about learning, not perfection.</p>
+    </section>
+
+    <section class="panel movement-panel">
+      <div><p class="eyebrow">MOVEMENT LAB</p><h2>Move at your pace</h2><p class="muted">A simple practice counter for this demo. No camera or form detection is used.</p></div>
+      <div class="rep-row"><div><strong id="sessionReps">0</strong><small>session reps</small></div><div class="rep-controls"><button class="button secondary" id="minusRep" aria-label="Remove one rep">−</button><button class="button primary" id="plusRep">+ Add rep</button></div></div>
+    </section>
+
+    <footer><span class="brand-mark small">G</span><span>GOLEM WEB DEMO</span><span>Built for steady progress.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
